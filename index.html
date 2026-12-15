@@ -1,9 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" translate="no">
 <head>
 <meta charset="utf-8">
-<title>Gold Count</title>
-<meta http-equiv="refresh" content="0; url=support.html">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Count · جرد الذهب والمجوهرات</title>
+<meta name="description" content="Count jewelry stock by barcode, offline, and export to Excel. جرد الذهب والمجوهرات بالباركود بدون إنترنت، مع تقارير Excel.">
+<meta property="og:title" content="Gold Count · جرد الذهب والمجوهرات">
+<meta property="og:description" content="Count jewelry stock by barcode, offline, and export to Excel. جرد الذهب والمجوهرات بالباركود بدون إنترنت، مع تقارير Excel.">
+<meta property="og:image" content="https://smartcreator2030.github.io/goldcount/icon.png">
+<meta property="og:url" content="https://smartcreator2030.github.io/goldcount/">
+<link rel="canonical" href="https://smartcreator2030.github.io/goldcount/">
+<meta name="theme-color" content="#071B35">
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#071B35;color:#F2F5FA;font:17px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;display:flex;flex-direction:column}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;max-width:560px;margin:0 auto;width:100%}
+img{width:112px;height:112px;border-radius:26px;border:1px solid #234066}
+h1{font-size:32px;margin:20px 0 4px}h1 span{color:#F2D675}
+.tagline{margin:0 0 28px;color:#A7B5CA}
+.stores{display:grid;gap:12px;width:100%;max-width:320px}
+.stores>*{display:flex;flex-direction:column;justify-content:center;min-height:56px;border-radius:14px;padding:8px 16px;font-weight:600;text-decoration:none;line-height:1.35}
+.stores a{background:#D4AF37;color:#071B35}
+.stores a:focus-visible,footer a:focus-visible{outline:2px solid #F2D675;outline-offset:3px}
+.stores div{border:1px solid #234066;color:#A7B5CA}
+.stores small{font-weight:400;font-size:13px}
+footer{text-align:center;padding:16px;font-size:15px}footer a{color:#F2D675;display:inline-block;padding:10px 8px}
+[hidden]{display:none!important}
+html[lang=en] .ar,html[lang=ar] .en{display:none}
+</style>
 </head>
-<body><p><a href="support.html">Gold Count support and privacy</a></p></body>
+<body>
+<main>
+  <img src="icon.png" alt="" width="112" height="112">
+  <h1>Gold <span>Count</span></h1>
+  <p class="tagline"><span class="en">Count jewelry stock by barcode, offline, and export to Excel</span><span class="ar">جرد الذهب والمجوهرات بالباركود بدون إنترنت، مع تقارير Excel</span></p>
+  <nav class="stores">
+    <a id="ios" hidden><small><span class="en">Download on the</span><span class="ar">حمّله من</span></small>App Store</a>
+    <div id="ios-soon"><small><span class="en">Coming soon to the</span><span class="ar">قريبًا على</span></small>App Store</div>
+    <a id="android" hidden><small><span class="en">Get it on</span><span class="ar">احصل عليه من</span></small>Google Play</a>
+    <div id="android-soon"><small><span class="en">Coming soon to</span><span class="ar">قريبًا على</span></small>Google Play</div>
+  </nav>
+</main>
+<footer><a class="en" href="support.html#support">Support and privacy</a><a class="ar" href="support.html#support-ar">الدعم والخصوصية</a><a href="#" id="lang"><span class="en" lang="ar">العربية</span><span class="ar" lang="en">English</span></a></footer>
+<script>
+// The one link both apps share. It sends each phone to its own store, and stays open where there is none.
+var IOS_ID = "6847250122";
+var IOS = "https://apps.apple.com/app/id" + IOS_ID;
+// Set to true when the Google Play listing is live. Google has no public lookup, so this cannot check by itself.
+var ANDROID_IS_LIVE = false;
+var ANDROID = "https://play.google.com/store/apps/details?id=com.sofansoft.goldcount.app";
+
+var root = document.documentElement, ua = navigator.userAgent;
+function setLang(lang) { root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr"; }
+if (/^ar\b/i.test(navigator.language || "")) setLang("ar");
+document.getElementById("lang").onclick = function (e) { e.preventDefault(); setLang(root.lang === "ar" ? "en" : "ar"); };
+
+// ?stay keeps the page open on a phone, to check the page itself.
+var stays = /[?&]stay\b/.test(location.search);
+function open(id, url, isThisPhone) {
+  var link = document.getElementById(id);
+  link.href = url;
+  link.hidden = false;
+  document.getElementById(id + "-soon").hidden = true;
+  if (isThisPhone && !stays) location.replace(url);
+}
+var isApple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPads say they are Macs
+if (ANDROID_IS_LIVE) open("android", ANDROID, /Android/i.test(ua));
+// Apple says whether the app is on sale, so the link starts working by itself. The hour avoids an old cached answer.
+fetch("https://itunes.apple.com/lookup?id=" + IOS_ID + "&t=" + Math.floor(Date.now() / 36e5))
+  .then(function (r) { return r.json(); })
+  .then(function (d) { if (d.resultCount > 0) open("ios", IOS, isApple); })
+  .catch(function () {});
+</script>
+</body>
 </html>
