@@ -43,6 +43,8 @@ html[lang=en] .ar,html[lang=ar] .en{display:none}
     <div id="ios-soon"><small><span class="en">Coming soon to the</span><span class="ar">قريبًا على</span></small>App Store</div>
     <a id="android" hidden><small><span class="en">Get it on</span><span class="ar">احصل عليه من</span></small>Google Play</a>
     <div id="android-soon"><small><span class="en">Coming soon to</span><span class="ar">قريبًا على</span></small>Google Play</div>
+    <a id="huawei" hidden><small><span class="en">Explore it on</span><span class="ar">احصل عليه من</span></small>HUAWEI AppGallery</a>
+    <div id="huawei-soon"><small><span class="en">Coming soon to</span><span class="ar">قريبًا على</span></small>HUAWEI AppGallery</div>
   </nav>
 </main>
 <footer><a class="en" href="support.html#support">Support and privacy</a><a class="ar" href="support.html#support-ar">الدعم والخصوصية</a><a href="#" id="lang"><span class="en" lang="ar">العربية</span><span class="ar" lang="en">English</span></a></footer>
@@ -53,6 +55,9 @@ var IOS = "https://apps.apple.com/app/id" + IOS_ID;
 // Set to true when the Google Play listing is live. Google has no public lookup, so this cannot check by itself.
 var ANDROID_IS_LIVE = false;
 var ANDROID = "https://play.google.com/store/apps/details?id=com.sofansoft.goldcount.app";
+// Set to true when the AppGallery listing is live.
+var HUAWEI_IS_LIVE = false;
+var HUAWEI = "https://appgallery.huawei.com/app/C120285193";
 
 var root = document.documentElement, ua = navigator.userAgent;
 function setLang(lang) { root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr"; }
@@ -69,7 +74,10 @@ function open(id, url, isThisPhone) {
   if (isThisPhone && !stays) location.replace(url);
 }
 var isApple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPads say they are Macs
-if (ANDROID_IS_LIVE) open("android", ANDROID, /Android/i.test(ua));
+// Huawei phones go to AppGallery, as many have no Google Play. In Chrome they look like any Android phone and go to Google Play.
+var isAndroid = /Android/i.test(ua), isHuawei = isAndroid && /Huawei|HMSCore/i.test(ua);
+if (HUAWEI_IS_LIVE) open("huawei", HUAWEI, isHuawei);
+if (ANDROID_IS_LIVE) open("android", ANDROID, isAndroid && !(isHuawei && HUAWEI_IS_LIVE));
 // Apple says whether the app is on sale, so the link starts working by itself. The hour avoids an old cached answer.
 fetch("https://itunes.apple.com/lookup?id=" + IOS_ID + "&t=" + Math.floor(Date.now() / 36e5))
   .then(function (r) { return r.json(); })
